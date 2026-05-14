@@ -1,0 +1,6 @@
+{
+  "check_times": ["09:35", "15:50"],
+  "timezone": "America/New_York",
+  "send_daily_summary": true,
+  "summary_time": "16:00"
+}

@@ -1,0 +1,8 @@
+{
+  "tickers": ["TQQQ", "UCO"],
+  "entry_days": 20,
+  "exit_days": 10,
+  "position_size_pct": 0.95,
+  "initial_capital": 100000,
+  "data_lookback_days": 60
+}
