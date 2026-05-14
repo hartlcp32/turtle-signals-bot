@@ -108,11 +108,11 @@ class TurtleSignalGenerator:
         data['Low_Exit'] = data['Low'].rolling(window=exit_days).min()
 
         # Get current and previous values
-        current_close = data['Close'].iloc[-1]
-        prev_high_entry = data['High_Entry'].iloc[-2] if len(data) > 1 else None
-        prev_low_entry = data['Low_Entry'].iloc[-2] if len(data) > 1 else None
-        prev_high_exit = data['High_Exit'].iloc[-2] if len(data) > 1 else None
-        prev_low_exit = data['Low_Exit'].iloc[-2] if len(data) > 1 else None
+        current_close = float(data['Close'].iloc[-1])
+        prev_high_entry = float(data['High_Entry'].iloc[-2]) if len(data) > 1 and pd.notna(data['High_Entry'].iloc[-2]) else None
+        prev_low_entry = float(data['Low_Entry'].iloc[-2]) if len(data) > 1 and pd.notna(data['Low_Entry'].iloc[-2]) else None
+        prev_high_exit = float(data['High_Exit'].iloc[-2]) if len(data) > 1 and pd.notna(data['High_Exit'].iloc[-2]) else None
+        prev_low_exit = float(data['Low_Exit'].iloc[-2]) if len(data) > 1 and pd.notna(data['Low_Exit'].iloc[-2]) else None
 
         return {
             'current_close': current_close,
@@ -136,7 +136,7 @@ class TurtleSignalGenerator:
             return None
 
         # Check for long entry signal
-        if current_close > high_entry:
+        if high_entry is not None and current_close > high_entry:
             return 'BUY'
 
         return None
@@ -154,7 +154,7 @@ class TurtleSignalGenerator:
         low_exit = signals['low_exit']
 
         # Check for exit signal
-        if current_close < low_exit:
+        if low_exit is not None and current_close < low_exit:
             return 'SELL'
 
         return None
@@ -334,7 +334,7 @@ def main():
         if generator.positions[ticker]['position']:
             data = generator.fetch_data(ticker)
             if data is not None:
-                current_price = data['Close'].iloc[-1]
+                current_price = float(data['Close'].iloc[-1])
                 position_value = generator.positions[ticker]['shares'] * current_price
                 total_value += position_value
 
